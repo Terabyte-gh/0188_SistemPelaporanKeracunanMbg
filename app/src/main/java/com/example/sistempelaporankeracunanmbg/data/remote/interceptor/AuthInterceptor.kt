@@ -7,7 +7,7 @@ import okhttp3.Interceptor
 import okhttp3.Response
 
 /**
- * Attaches Admin Bearer JWT only to protected endpoints (/api/admin/* and /api/auth/logout),
+ * Attaches Admin Bearer JWT only to protected endpoints (admin routes and logout),
  * and immediately clears local DataStore session if a protected endpoint returns 401.
  * Distinguishes 401 on /api/auth/login (invalid credentials) from 401 on protected routes.
  */
