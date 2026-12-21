@@ -76,6 +76,31 @@ val ClinicalWarningContainerDark = Color(0xFF291A04)
 val OnClinicalWarningContainerDark = Color(0xFFFEF3C7)
 val ClinicalWarningBorderDark = Color(0xFFF59E0B)
 
+// Administrative Report Status Semantic Tokens (Light & Dark >= 4.5:1 contrast)
+val StatusNewContainerLight = Color(0xFFE0F2FE)
+val OnStatusNewContainerLight = Color(0xFF075985)
+val StatusNewBorderLight = Color(0xFF0284C7)
+
+val StatusNewContainerDark = Color(0xFF0C4A6E)
+val OnStatusNewContainerDark = Color(0xFFE0F2FE)
+val StatusNewBorderDark = Color(0xFF38BDF8)
+
+val StatusInProgressContainerLight = Color(0xFFFEF3C7)
+val OnStatusInProgressContainerLight = Color(0xFF78350F)
+val StatusInProgressBorderLight = Color(0xFFD97706)
+
+val StatusInProgressContainerDark = Color(0xFF3B2306)
+val OnStatusInProgressContainerDark = Color(0xFFFEF3C7)
+val StatusInProgressBorderDark = Color(0xFFF59E0B)
+
+val StatusCompletedContainerLight = Color(0xFFD1FAE5)
+val OnStatusCompletedContainerLight = Color(0xFF064E3B)
+val StatusCompletedBorderLight = Color(0xFF059669)
+
+val StatusCompletedContainerDark = Color(0xFF064E3B)
+val OnStatusCompletedContainerDark = Color(0xFFECFDF5)
+val StatusCompletedBorderDark = Color(0xFF34D399)
+
 @Immutable
 data class ExtendedColors(
     val success: Color,
@@ -86,6 +111,15 @@ data class ExtendedColors(
     val warningContainer: Color,
     val onWarningContainer: Color,
     val warningBorder: Color,
+    val statusNewContainer: Color,
+    val onStatusNewContainer: Color,
+    val statusNewBorder: Color,
+    val statusInProgressContainer: Color,
+    val onStatusInProgressContainer: Color,
+    val statusInProgressBorder: Color,
+    val statusCompletedContainer: Color,
+    val onStatusCompletedContainer: Color,
+    val statusCompletedBorder: Color,
 )
 
 val LightExtendedColors = ExtendedColors(
@@ -97,6 +131,15 @@ val LightExtendedColors = ExtendedColors(
     warningContainer = ClinicalWarningContainerLight,
     onWarningContainer = OnClinicalWarningContainerLight,
     warningBorder = ClinicalWarningBorderLight,
+    statusNewContainer = StatusNewContainerLight,
+    onStatusNewContainer = OnStatusNewContainerLight,
+    statusNewBorder = StatusNewBorderLight,
+    statusInProgressContainer = StatusInProgressContainerLight,
+    onStatusInProgressContainer = OnStatusInProgressContainerLight,
+    statusInProgressBorder = StatusInProgressBorderLight,
+    statusCompletedContainer = StatusCompletedContainerLight,
+    onStatusCompletedContainer = OnStatusCompletedContainerLight,
+    statusCompletedBorder = StatusCompletedBorderLight,
 )
 
 val DarkExtendedColors = ExtendedColors(
@@ -108,4 +151,13 @@ val DarkExtendedColors = ExtendedColors(
     warningContainer = ClinicalWarningContainerDark,
     onWarningContainer = OnClinicalWarningContainerDark,
     warningBorder = ClinicalWarningBorderDark,
+    statusNewContainer = StatusNewContainerDark,
+    onStatusNewContainer = OnStatusNewContainerDark,
+    statusNewBorder = StatusNewBorderDark,
+    statusInProgressContainer = StatusInProgressContainerDark,
+    onStatusInProgressContainer = OnStatusInProgressContainerDark,
+    statusInProgressBorder = StatusInProgressBorderDark,
+    statusCompletedContainer = StatusCompletedContainerDark,
+    onStatusCompletedContainer = OnStatusCompletedContainerDark,
+    statusCompletedBorder = StatusCompletedBorderDark,
 )
