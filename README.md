@@ -82,26 +82,26 @@ Salin contoh konfigurasi dari [local.properties.example](local.properties.exampl
 
 Berikut adalah linimasa pengembangan proyek **Sistem Pelaporan Keracunan MBG (Mobile)** yang direkonstruksi secara riil berdasarkan riwayat git commit (tanggal asli tanpa rekayasa):
 
-📅 **Pertemuan 9 (13 November 2026)**
+📅 **(13 November 2026)**
 - **Inisialisasi Proyek Android** ( `7f6e976` , `b819433` ): Pembuatan struktur proyek Android Studio dengan Kotlin + Jetpack Compose, konfigurasi Gradle wrapper, `AndroidManifest.xml`, serta persiapan awal proyek untuk integrasi backend Express & PostgreSQL.
 
-📅 **Pertemuan 10 (24 – 25 November 2026)**
+📅 **(24 – 25 November 2026)**
 - **Perancangan Sistem & Penyusunan SRS v0.1 – v0.2**: Analisis ruang lingkup sistem pelaporan dugaan keracunan MBG, pemetaan aktor (Pelapor Publik & Admin), serta perumusan kebutuhan fungsional awal *(fase dokumentasi SRS — belum ada commit kode)*.
 
-📅 **Pertemuan 11 (26 – 27 November 2026)**
+📅 **(26 – 27 November 2026)**
 - **Finalisasi Spesifikasi SRS v0.3 – v0.4**: Penguncian total **46 Functional Requirements** (`FR-HOME`, `FR-REPORT`, `FR-AUTH`, `FR-MGMT`, `FR-MON`), Non-Functional Requirements (Performance, Safety, Security), serta desain ERD/RAT murni 2 tabel (`admin` dan `laporan`) *(fase dokumentasi SRS — belum ada commit kode)*.
 
-📅 **Pertemuan 12 – 13 (18 Desember 2026)**
+📅 **(18 Desember 2026)**
 - **Penguncian Spesifikasi SRS** ( `9400d80` ): Penyusunan `SRS_LOCK.md` sebagai acuan tunggal 46 FR, skema 2 tabel terpusat, dan batasan keamanan aplikasi.
 - **Konfigurasi Gradle, Keamanan Jaringan & Kontrak Domain/DTO** ( `29e8d0c` , `d8f27f7` , `d7235c4` , `0dd648c` ): Pembersihan dependency Room lokal, setup Retrofit/OkHttp/DataStore & `coreLibraryDesugaring`, kebijakan `network_security_config.xml` (wajib HTTPS di release, cleartext hanya di debug), pemodelan domain (`AppResult`, `AppError`, `IsoTimestampParser` aman `minSdk 24`), serta DTO & mapper 100% sinkron dengan `API_CONTRACT.md`.
 - **Manajemen Sesi DataStore, AuthInterceptor, Repository & Unit Test** ( `ce4444c` , `da6f1fd` , `58a20db` , `7ecd805` , `bf1f5db` ): Implementasi `DataStoreAdminSessionStore`, `AuthInterceptor` dengan pembersihan sesi otomatis saat server mengembalikan `401` pada endpoint admin, pemisahan `PublicReportRepository` & `AdminRepository`, `ApiErrorMapper` Bahasa Indonesia anti-kebocoran detail teknis, perbaikan KDoc, serta unit test MockWebServer & DataStore.
 
-📅 **Pertemuan 14 – 15 (22 Desember 2026)**
+📅 **(22 Desember 2026)**
 - **Theme Healthcare Material 3, Motion Tokens & Komponen Dasar** ( `40488a4` , `1a87768` , `42a2310` , `2f1bc30` , `4d9aa6d` ): Penambahan Navigation Compose, Lifecycle ViewModel Compose & Material Icons, desain tema klinis Material 3 (terang & gelap, WCAG AA), implementasi motion tokens Compose (`errorStateShake`, `AnimatedSuccessCheck`, `StaggeredReveal` adaptif `prefers-reduced-motion`), katalog ikon vektor `MbgIcons`, `SafetyDisclaimerCard` (`SRS 5.2`), `FeedbackBanner`, serta wiring `AppContainer` & `MbgApplication`.
 - **Area Publik — Beranda, Validasi & Form Pelaporan 4 Input** ( `b7564a2` , `672cf67` , `ce83a22` , `ac046c9` , `fcfe1bb` , `79c5371` ): Implementasi `ReportFormValidator` (4 field wajib, regex nomor HP Indonesia, tolak waktu masa depan), `PublicHomeScreen` (`FR-HOME-01..04`), `PublicReportViewModel` (loading, retry, receipt terverifikasi backend), `PublicReportScreen` dengan Material 3 Date & Time Picker aman zona waktu WIB, integrasi `MbgNavHost` & `MainActivity`, serta unit test area publik.
 - **Komponen Admin & Autentikasi Login** ( `61ea6c4` , `face4f8` , `8cfa22d` , `9fd7137` , `7e06b39` , `27cfda1` ): Penambahan token warna status laporan & ikon admin, animasi `AdminSkeletonList` & `AnimatedSubtleCounter`, komponen `ReportStatusBadge`, `EmptyStateCard`, `AdminDisclaimerBanner`, implementasi `AdminLoginViewModel` (`Channel` navigation events) & `AdminLoginScreen`, serta `AdminScaffold` (TopAppBar Refresh + Logout, Bottom Navigation `Daftar Laporan` & `Monitoring`).
 - **Kelola Laporan, Monitoring per Kota, Proteksi Rute & Unit Test Admin** ( `e6012ca` , `3896d81` , `8251fd5` , `fc41616` , `f62fa31` ): Implementasi `AdminReportsViewModel` & `AdminReportsScreen` (7 info wajib + `updated_at`, retensi laporan `"Selesai"`, kontrol `"Diproses"`/`"Selesai"` tanpa hapus/edit), `AdminMonitoringViewModel` & `AdminMonitoringScreen` (rekap kota aktif, pull-to-refresh, disclaimer `FR-MON-08`), pembersihan penuh backstack saat Logout/`401` pada `MbgNavHost`, serta unit test ViewModel area admin.
 
-📅 **Pertemuan 16 (24 Desember 2026)**
+📅 **(24 Desember 2026)**
 - **Hardening NFR, Keamanan Rilis, Compose UI Test & Matriks Verifikasi 46 FR** ( `778f7b5` , `0addaf7` , `55163fe` , `8df3f63` , `3a9ad6a` ): Penguatan konfigurasi `BASE_URL` (emulator, LAN demo, HTTPS wajib release) + `local.properties.example`, penonaktifan `allowBackup` + eksklusi token DataStore & penghapusan log R8 di rilis, penambahan `NfrComplianceTest`, penambahan instrumented Compose UI test `MbgScreensInstrumentedTest`, serta penyusunan matriks verifikasi 1-to-1 `SRS_VERIFICATION_MATRIX.md`.
 - **Pemisahan Repositori & Dokumentasi Akhir**: Pemisahan monorepo menjadi repositori mandiri Mobile (`0188_SistemPelaporanKeracunanMbg`) sesuai ketentuan pengumpulan Tugas Akhir PAM serta penyusunan `README.md` lengkap dengan rekap progress riil Pertemuan 9–16.
