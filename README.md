@@ -78,7 +78,7 @@ Salin contoh konfigurasi dari [local.properties.example](local.properties.exampl
 
 ---
 
-## 4. Progress Mingguan (Pertemuan 9 – Pertemuan 16)
+## 4. Progress Mingguan 
 
 Berikut adalah linimasa pengembangan proyek **Sistem Pelaporan Keracunan MBG (Mobile)** yang direkonstruksi secara riil berdasarkan riwayat git commit (tanggal asli tanpa rekayasa):
 
