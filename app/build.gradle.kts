@@ -7,16 +7,36 @@ val localPropsText = providers
     .fileContents(rootProject.layout.projectDirectory.file("local.properties"))
     .asText
     .orNull
-val rawBaseUrl = localPropsText
+
+fun resolveLocalProp(key: String): String? = localPropsText
     ?.lineSequence()
     ?.map { it.trim() }
-    ?.firstOrNull { it.startsWith("BASE_URL=") }
-    ?.substringAfter("BASE_URL=")
+    ?.filter { !it.startsWith("#") }
+    ?.firstOrNull { it.startsWith("$key=") }
+    ?.substringAfter("$key=")
     ?.trim()
     ?.trim('"')
     ?.takeIf { it.isNotEmpty() }
+
+fun normalizeUrl(raw: String): String = if (raw.endsWith("/")) raw else "$raw/"
+
+val rawDebugBaseUrl = providers.gradleProperty("BASE_URL").orNull
+    ?.trim()
+    ?.takeIf { it.isNotEmpty() }
+    ?: resolveLocalProp("BASE_URL")
     ?: "http://10.0.2.2:3000/"
-val normalizedBaseUrl = if (rawBaseUrl.endsWith("/")) rawBaseUrl else "$rawBaseUrl/"
+val normalizedDebugBaseUrl = normalizeUrl(rawDebugBaseUrl)
+
+val rawProdBaseUrl = providers.gradleProperty("PROD_BASE_URL").orNull
+    ?.trim()
+    ?.takeIf { it.isNotEmpty() }
+    ?: resolveLocalProp("PROD_BASE_URL")
+    ?: "https://api.pelaporan-mbg.id/"
+val normalizedProdBaseUrl = normalizeUrl(rawProdBaseUrl)
+
+require(normalizedProdBaseUrl.startsWith("https://")) {
+    "Release PROD_BASE_URL wajib menggunakan protokol HTTPS (SRS 5.3.3)."
+}
 
 android {
     namespace = "com.example.sistempelaporankeracunanmbg"
@@ -32,11 +52,15 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("String", "BASE_URL", "\"$normalizedBaseUrl\"")
+        buildConfigField("String", "BASE_URL", "\"$normalizedDebugBaseUrl\"")
     }
 
     buildTypes {
+        debug {
+            buildConfigField("String", "BASE_URL", "\"$normalizedDebugBaseUrl\"")
+        }
         release {
+            buildConfigField("String", "BASE_URL", "\"$normalizedProdBaseUrl\"")
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")

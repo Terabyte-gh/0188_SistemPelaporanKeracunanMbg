@@ -18,6 +18,25 @@ object NetworkModule {
 
     fun createGson(): Gson = GsonBuilder().create()
 
+    /**
+     * Validates BASE_URL protocol and enforces HTTPS in non-debug/release builds (SRS 5.3.3).
+     */
+    fun validateAndNormalizeBaseUrl(
+        rawUrl: String,
+        allowCleartextHttp: Boolean = BuildConfig.DEBUG,
+    ): String {
+        val trimmed = rawUrl.trim()
+        require(trimmed.startsWith("https://") || trimmed.startsWith("http://")) {
+            "BASE_URL tidak valid. Gunakan skema http:// (debug) atau https:// (produksi)."
+        }
+        if (!allowCleartextHttp && !trimmed.startsWith("https://")) {
+            throw IllegalArgumentException(
+                "Konfigurasi produksi wajib menggunakan koneksi aman HTTPS (SRS 5.3.3).",
+            )
+        }
+        return if (trimmed.endsWith("/")) trimmed else "$trimmed/"
+    }
+
     fun createOkHttpClient(
         sessionStore: AdminSessionStore,
         enableLogging: Boolean = BuildConfig.DEBUG,
@@ -46,8 +65,12 @@ object NetworkModule {
         okHttpClient: OkHttpClient,
         baseUrl: String = BuildConfig.BASE_URL,
         gson: Gson = createGson(),
+        allowCleartextHttp: Boolean = BuildConfig.DEBUG,
     ): Retrofit {
-        val normalizedUrl = if (baseUrl.endsWith("/")) baseUrl else "$baseUrl/"
+        val normalizedUrl = validateAndNormalizeBaseUrl(
+            rawUrl = baseUrl,
+            allowCleartextHttp = allowCleartextHttp,
+        )
         return Retrofit.Builder()
             .baseUrl(normalizedUrl)
             .client(okHttpClient)

@@ -1,0 +1,10 @@
+# Salin properti di bawah ini ke local.properties (file gitignored) sesuai lingkungan demo:
+#
+# 1. Android Emulator (default jika BASE_URL tidak diisi):
+BASE_URL=http://10.0.2.2:3000/
+#
+# 2. HP Fisik Android via Wi-Fi LAN saat demo (ganti dengan IP LAN laptop/server):
+# BASE_URL=http://192.168.1.10:3000/
+#
+# 3. Produksi / Release APK (WAJIB HTTPS sesuai SRS 5.3.3):
+# PROD_BASE_URL=https://api.pelaporan-mbg.id/
