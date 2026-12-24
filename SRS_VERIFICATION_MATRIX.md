@@ -8,8 +8,8 @@
 
 | Lapisan Pengujian | Perintah Verifikasi | Status |
 |---|---|---|
-| Backend Express + PostgreSQL (`mbg_db_test`) | `npm --prefix backend test` | **PASS (21/21 tests)** |
-| Android JVM Unit Tests (Repository, Validator, ViewModel, ISO-8601, NFR) | `./gradlew testDebugUnitTest` | **PASS (46/46 tests)** |
+| Backend Express + PostgreSQL (`mbg_db_test`) | `npm --prefix backend test` | **PASS (22/22 tests)** |
+| Android JVM Unit Tests (Repository, Validator, ViewModel, ISO-8601, NFR) | `./gradlew testDebugUnitTest` | **PASS (48/48 tests)** |
 | Android Compose UI Instrumented Tests (Compile Check) | `./gradlew compileDebugAndroidTestKotlin` | **PASS (4 Compose screen tests)** |
 | Android Debug APK Build | `./gradlew assembleDebug` | **BUILD SUCCESSFUL** |
 | Android Release APK + Lint Vital + R8 Minification | `./gradlew assembleRelease` | **BUILD SUCCESSFUL** |
@@ -64,8 +64,8 @@
 | `FR-MGMT-02` | Daftar laporan berbentuk tabel/daftar terstruktur | `AdminReportsScreen.kt` (`LazyColumn` + `AdminReportCard`) | `MbgScreensInstrumentedTest` |
 | `FR-MGMT-03` | Minimal 7 info wajib per item | ID, No. Telp, Sekolah, Kota, Waktu Kejadian, Waktu Diterima, Status (+ `updated_at`) | `MbgScreensInstrumentedTest`, `AdminRepositoryTest` |
 | `FR-MGMT-04` | Menampilkan `"Laporan Baru"` pada laporan yang belum diperbarui | `ReportStatusBadge` & `init.sql` | `api.test.js`, `AdminReportsViewModelTest` |
-| `FR-MGMT-05` | Admin dapat mengubah status menjadi `"Diproses"` | `PATCH /api/admin/reports/:id/status` & tombol `"Diproses"` | `api.test.js`, `AdminReportsViewModelTest` |
-| `FR-MGMT-06` | Admin dapat mengubah status menjadi `"Selesai"` | `PATCH /api/admin/reports/:id/status` & tombol `"Selesai"` | `api.test.js`, `AdminReportsViewModelTest` |
+| `FR-MGMT-05` | Admin dapat mengubah status menjadi `"Diproses"` (khusus dari `"Laporan Baru"`) | `PATCH /api/admin/reports/:id/status` & tombol `"Diproses"` | `api.test.js`, `AdminReportsViewModelTest` |
+| `FR-MGMT-06` | Admin dapat mengubah status menjadi `"Selesai"` (bersifat final / tidak dapat dibuka kembali) | `PATCH /api/admin/reports/:id/status` (guard atomik `status <> ALL(...)`) & `FinalStatusLockedNotice` | `api.test.js`, `AdminReportsViewModelTest`, `MbgScreensInstrumentedTest` |
 | `FR-MGMT-07` | Simpan & tampilkan status terbaru di daftar laporan | `adminReportController.js` `RETURNING *` + update item di `AdminReportsViewModel` | `api.test.js`, `AdminReportsViewModelTest` |
 | `FR-MGMT-08` | Mencatat waktu pembaruan status otomatis (`updated_at`) | `SET updated_by_admin_id = $2, updated_at = NOW()` | `api.test.js`, `AdminRepositoryTest` |
 | `FR-MGMT-09` | Menolak perubahan status tanpa sesi admin valid (`401`) | `authMiddleware.js` + auto-clear sesi di `AuthInterceptor` | `api.test.js`, `AdminRepositoryTest` |

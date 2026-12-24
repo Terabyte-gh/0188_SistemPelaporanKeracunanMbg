@@ -91,7 +91,20 @@ class AdminReportsViewModel(
     fun updateStatus(reportId: Long, targetStatus: ReportStatus) {
         val current = _uiState.value
         if (current.isLoggingOut || current.updatingReportId != null) return
-        if (targetStatus == ReportStatus.LAPORAN_BARU) return
+        if (!ReportStatus.isAllowedAdminTarget(targetStatus)) return
+
+        val currentStatus = current.reports.firstOrNull { it.idLaporan == reportId }?.status
+        if (currentStatus != null && !currentStatus.canTransitionTo(targetStatus)) {
+            if (currentStatus.isFinal) {
+                _uiState.update {
+                    it.copy(
+                        errorMessage = ReportStatus.finalStatusLockedMessage,
+                        statusSuccessMessage = null,
+                    )
+                }
+            }
+            return
+        }
 
         _uiState.update { state ->
             state.copy(

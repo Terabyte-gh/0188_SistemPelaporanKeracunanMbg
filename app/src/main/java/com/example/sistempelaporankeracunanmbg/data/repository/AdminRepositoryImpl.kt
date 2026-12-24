@@ -118,9 +118,9 @@ class AdminRepositoryImpl(
         reportId: Long,
         targetStatus: ReportStatus,
     ): AppResult<AdminReport> {
-        if (targetStatus == ReportStatus.LAPORAN_BARU) {
+        if (!ReportStatus.isAllowedAdminTarget(targetStatus)) {
             return AppResult.Error(
-                AppError.Validation("Status hanya dapat diubah menjadi 'Diproses' atau 'Selesai'."),
+                AppError.Validation(ReportStatus.invalidTargetStatusMessage),
             )
         }
 

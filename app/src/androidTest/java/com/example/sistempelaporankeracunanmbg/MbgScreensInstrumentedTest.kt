@@ -1,6 +1,8 @@
 package com.example.sistempelaporankeracunanmbg
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -133,6 +135,8 @@ class MbgScreensInstrumentedTest {
         composeRule.onNodeWithText("ID Laporan #99").assertIsDisplayed()
         composeRule.onNodeWithText("SDN 1 Yogyakarta").assertIsDisplayed()
         composeRule.onNodeWithText("081234567890").assertIsDisplayed()
+        composeRule.onNodeWithText(ReportStatus.finalStatusLockedMessage).assertIsDisplayed()
+        composeRule.onNode(hasText(ReportStatus.DIPROSES.apiValue) and hasClickAction()).assertDoesNotExist()
         composeRule.onNodeWithText("Hapus", substring = true).assertDoesNotExist()
     }
 

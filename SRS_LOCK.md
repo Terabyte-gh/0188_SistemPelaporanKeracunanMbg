@@ -69,7 +69,8 @@ Total: **46 ID** (`FR-HOME` 4 + `FR-REPORT` 15 + `FR-AUTH` 7 + `FR-MGMT` 12 + `F
 > - Status awal selalu `"Laporan Baru"`.
 > - Admin hanya boleh mengubah status ke `"Diproses"` atau `"Selesai"`:
 >   - `"Laporan Baru"` → `"Diproses"` atau `"Selesai"`
->   - `"Diproses"` ↔ `"Selesai"` (diizinkan bolak-balik antar tindak lanjut administratif)
+>   - `"Diproses"` → `"Selesai"`
+>   - `"Selesai"` bersifat **final**: tidak dapat diubah kembali menjadi `"Diproses"`, `"Selesai"`, maupun `"Laporan Baru"` (ditolak `400 Bad Request` secara atomik di server dan dikunci pada UI).
 > - Percobaan mengembalikan ke `"Laporan Baru"` atau nilai di luar 3 status valid ditolak `400 Bad Request`.
 
 ### 2.5 Regional Report Monitoring — `FR-MON` (8 ID)

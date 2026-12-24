@@ -71,6 +71,7 @@ import kotlinx.coroutines.withContext
  * - Displays all stored reports including "Selesai" (FR-MGMT-12).
  * - Renders all 7 mandatory fields + updated_at on every card (FR-MGMT-03, FR-MGMT-08).
  * - Permits ONLY administrative status updates to "Diproses" or "Selesai" (no edit/delete).
+ * - "Selesai" is final: its card shows a locked label instead of status controls.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -281,7 +282,7 @@ private fun ReportsSummaryRow(
             modifier = Modifier.weight(1f),
         )
         SummaryStatChip(
-            label = "Diproses",
+            label = ReportStatus.DIPROSES.apiValue,
             count = inProgressCount,
             containerColor = extended.statusInProgressContainer,
             contentColor = extended.onStatusInProgressContainer,
@@ -289,7 +290,7 @@ private fun ReportsSummaryRow(
             modifier = Modifier.weight(1f),
         )
         SummaryStatChip(
-            label = "Selesai",
+            label = ReportStatus.SELESAI.apiValue,
             count = completedCount,
             containerColor = extended.statusCompletedContainer,
             contentColor = extended.onStatusCompletedContainer,
@@ -425,7 +426,9 @@ private fun AdminReportCard(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
             // Status transition controls ONLY ("Diproses" / "Selesai" — no delete or edit)
-            if (isUpdating) {
+            if (report.status.isFinal) {
+                FinalStatusLockedNotice()
+            } else if (isUpdating) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -450,9 +453,9 @@ private fun AdminReportCard(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     val canMarkDiproses =
-                        report.status != ReportStatus.DIPROSES && !isAnyUpdateInProgress
+                        report.status.canTransitionTo(ReportStatus.DIPROSES) && !isAnyUpdateInProgress
                     val canMarkSelesai =
-                        report.status != ReportStatus.SELESAI && !isAnyUpdateInProgress
+                        report.status.canTransitionTo(ReportStatus.SELESAI) && !isAnyUpdateInProgress
 
                     OutlinedButton(
                         onClick = onMarkInProgress,
@@ -469,7 +472,7 @@ private fun AdminReportCard(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "Diproses",
+                            text = ReportStatus.DIPROSES.apiValue,
                             style = MaterialTheme.typography.labelLarge,
                         )
                     }
@@ -493,12 +496,43 @@ private fun AdminReportCard(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "Selesai",
+                            text = ReportStatus.SELESAI.apiValue,
                             style = MaterialTheme.typography.labelLarge,
                         )
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun FinalStatusLockedNotice() {
+    val extended = MbgTheme.extendedColors
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp),
+        shape = MaterialTheme.shapes.medium,
+        color = extended.statusCompletedContainer,
+        border = BorderStroke(1.dp, extended.statusCompletedBorder),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                imageVector = MbgIcons.Lock,
+                contentDescription = null,
+                tint = extended.onStatusCompletedContainer,
+                modifier = Modifier.size(18.dp),
+            )
+            Spacer(modifier = Modifier.width(10.dp))
+            Text(
+                text = ReportStatus.finalStatusLockedMessage,
+                style = MaterialTheme.typography.labelLarge,
+                color = extended.onStatusCompletedContainer,
+            )
         }
     }
 }

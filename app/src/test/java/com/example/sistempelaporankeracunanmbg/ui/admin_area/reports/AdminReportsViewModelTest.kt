@@ -142,6 +142,53 @@ class AdminReportsViewModelTest {
     }
 
     @Test
+    fun `ReportStatus transition matrix enforces Selesai as terminal final status`() {
+        assertFalse(ReportStatus.LAPORAN_BARU.isFinal)
+        assertFalse(ReportStatus.DIPROSES.isFinal)
+        assertTrue(ReportStatus.SELESAI.isFinal)
+
+        assertTrue(ReportStatus.LAPORAN_BARU.canTransitionTo(ReportStatus.DIPROSES))
+        assertTrue(ReportStatus.LAPORAN_BARU.canTransitionTo(ReportStatus.SELESAI))
+        assertFalse(ReportStatus.LAPORAN_BARU.canTransitionTo(ReportStatus.LAPORAN_BARU))
+
+        assertTrue(ReportStatus.DIPROSES.canTransitionTo(ReportStatus.SELESAI))
+        assertFalse(ReportStatus.DIPROSES.canTransitionTo(ReportStatus.DIPROSES))
+        assertFalse(ReportStatus.DIPROSES.canTransitionTo(ReportStatus.LAPORAN_BARU))
+
+        assertFalse(ReportStatus.SELESAI.canTransitionTo(ReportStatus.DIPROSES))
+        assertFalse(ReportStatus.SELESAI.canTransitionTo(ReportStatus.SELESAI))
+        assertFalse(ReportStatus.SELESAI.canTransitionTo(ReportStatus.LAPORAN_BARU))
+    }
+
+    @Test
+    fun `Selesai status is final and rejects transition back to Diproses without calling repository`() = runTest {
+        var updateCalls = 0
+        val completed = sampleReport(
+            id = 12L,
+            status = ReportStatus.SELESAI,
+            updatedAtIso = "2026-12-22T01:00:00Z",
+            updatedAtMillis = 1_797_901_200_000L,
+        )
+        val repo = FakeReportsAdminRepository(
+            reportsResult = AppResult.Success(listOf(completed)),
+            updateResultProvider = { _, _ ->
+                updateCalls += 1
+                AppResult.Success(completed)
+            },
+        )
+        val vm = AdminReportsViewModel(repo)
+        vm.loadReports()
+
+        vm.updateStatus(12L, ReportStatus.DIPROSES)
+
+        val state = vm.uiState.value
+        assertEquals(0, updateCalls)
+        assertEquals(ReportStatus.SELESAI, state.reports.first().status)
+        assertNull(state.statusSuccessMessage)
+        assertEquals(ReportStatus.finalStatusLockedMessage, state.errorMessage)
+    }
+
+    @Test
     fun `failed status update preserves old status and surfaces Indonesian error (FR-MGMT-11)`() = runTest {
         val initial = sampleReport(5L, ReportStatus.LAPORAN_BARU)
         val repo = FakeReportsAdminRepository(

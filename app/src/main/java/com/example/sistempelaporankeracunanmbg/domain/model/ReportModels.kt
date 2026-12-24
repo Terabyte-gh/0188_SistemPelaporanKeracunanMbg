@@ -2,12 +2,31 @@ package com.example.sistempelaporankeracunanmbg.domain.model
 
 import com.example.sistempelaporankeracunanmbg.util.IsoTimestampParser
 
-enum class ReportStatus(val apiValue: String) {
-    LAPORAN_BARU("Laporan Baru"),
-    DIPROSES("Diproses"),
-    SELESAI("Selesai");
+/**
+ * Report lifecycle mirrored from the backend `src/constants/reportStatus.js`.
+ * The server is the authoritative guard; this model only drives UX so the admin
+ * is never offered a transition the API would reject.
+ */
+enum class ReportStatus(val apiValue: String, val isFinal: Boolean) {
+    LAPORAN_BARU("Laporan Baru", isFinal = false),
+    DIPROSES("Diproses", isFinal = false),
+    SELESAI("Selesai", isFinal = true);
+
+    /** Admin may set [target] only from a non-final status, never back to [LAPORAN_BARU], and never to itself. */
+    fun canTransitionTo(target: ReportStatus): Boolean =
+        !isFinal && isAllowedAdminTarget(target) && target != this
 
     companion object {
+        val adminTargetStatuses: Set<ReportStatus> = setOf(DIPROSES, SELESAI)
+
+        fun isAllowedAdminTarget(target: ReportStatus): Boolean = target in adminTargetStatuses
+
+        val invalidTargetStatusMessage: String
+            get() = "Status hanya dapat diubah menjadi '${DIPROSES.apiValue}' atau '${SELESAI.apiValue}'."
+
+        val finalStatusLockedMessage: String
+            get() = "Laporan berstatus ${SELESAI.apiValue} sudah final dan tidak dapat diubah lagi."
+
         fun fromApiValue(raw: String): ReportStatus {
             val clean = raw.trim()
             return entries.firstOrNull { it.apiValue == clean }
